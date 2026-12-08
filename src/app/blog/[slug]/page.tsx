@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import BlogPostDetail from "@/components/BlogPostDetail";
 import Footer from "@/components/Footer";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 import { getBlogPostBySlug, getAllBlogSlugs } from "@/sanity/queries";
 
@@ -93,7 +93,7 @@ export default async function BlogPostPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <BlogPostDetail post={post} />

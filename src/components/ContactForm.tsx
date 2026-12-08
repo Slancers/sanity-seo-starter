@@ -31,6 +31,7 @@ export default function ContactForm() {
           company: formData.get("company"),
           service: formData.get("service"),
           message: formData.get("message"),
+          website: formData.get("website"), // honeypot: real visitors leave this empty
         }),
       });
 
@@ -174,6 +175,12 @@ export default function ContactForm() {
           placeholder="Tell us about your project — scope, timeline, budget range, or any questions you have."
           className="ui-contact-textarea"
         />
+      </div>
+
+      {/* Honeypot: hidden from people, but spam bots fill it in. Submissions with it filled are dropped. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <button

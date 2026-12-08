@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import { MapPin, Mail, Clock } from "lucide-react";
-import { buildMetadata, localBusinessSchema } from "@/lib/seo";
+import { buildMetadata, localBusinessSchema, serializeJsonLd } from "@/lib/seo";
 import { site, fullAddress } from "@/config/site";
 
 export const metadata = buildMetadata({
@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       {/* Hero */}

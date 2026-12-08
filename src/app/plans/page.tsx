@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import PlansContent from "@/components/PlansContent";
 import Footer from "@/components/Footer";
-import { buildMetadata, organizationRef, absoluteUrl } from "@/lib/seo";
+import { buildMetadata, organizationRef, absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
@@ -26,7 +26,7 @@ export default function PlansPage() {
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <PlansContent />
       <Footer />
     </>

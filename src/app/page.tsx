@@ -6,7 +6,7 @@ import Services from "@/components/Services";
 import FeaturedCaseStudy from "@/components/FeaturedCaseStudy";
 import StatsBar from "@/components/StatsBar";
 import { getFeaturedCaseStudies } from "@/sanity/caseStudyQueries";
-import { organizationSchema, localBusinessSchema } from "@/lib/seo";
+import { organizationSchema, localBusinessSchema, serializeJsonLd } from "@/lib/seo";
 
 const Industries = dynamic(() => import("@/components/Industries"), { ssr: true });
 const PartnersTestimonial = dynamic(() => import("@/components/PartnersTestimonial"), { ssr: true });
@@ -24,7 +24,7 @@ export default async function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <Navbar />
       <Hero />

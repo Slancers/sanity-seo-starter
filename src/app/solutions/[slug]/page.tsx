@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import SolutionDetail from "@/components/SolutionDetail";
 import Footer from "@/components/Footer";
 import { getSolutionBySlug, getAllSlugs } from "@/data/solutions";
-import { buildMetadata, faqSchema, organizationRef, absoluteUrl, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, faqSchema, organizationRef, absoluteUrl, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 
 type Params = Promise<{ slug: string }>;
@@ -50,7 +50,7 @@ export default async function SolutionPage({ params }: { params: Params }) {
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <SolutionDetail slug={slug} />
       <Footer />
     </>

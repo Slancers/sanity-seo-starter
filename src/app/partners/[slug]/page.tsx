@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import PartnerDetail from "@/components/PartnerDetail";
 import Footer from "@/components/Footer";
 import { getPartnerBySlug, getAllPartnerSlugs } from "@/data/partners";
-import { buildMetadata, faqSchema, organizationRef, breadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, faqSchema, organizationRef, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 
@@ -45,7 +45,7 @@ export default async function PartnerPage({ params }: { params: Params }) {
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <PartnerDetail slug={slug} />
       <Footer />
     </>
