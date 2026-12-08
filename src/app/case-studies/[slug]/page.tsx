@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import CaseStudyDetail from "@/components/CaseStudyDetail";
 import Footer from "@/components/Footer";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 import { getCaseStudyBySlug, getAllCaseStudySlugs } from "@/sanity/caseStudyQueries";
 
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <CaseStudyDetail caseStudy={cs} />

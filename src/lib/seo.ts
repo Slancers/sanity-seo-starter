@@ -124,3 +124,11 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/**
+ * Serializes JSON-LD for a <script type="application/ld+json"> tag.
+ * Escapes "<" so CMS content containing "</script>" can't break out of the tag.
+ */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

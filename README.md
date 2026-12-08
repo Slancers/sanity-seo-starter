@@ -28,6 +28,8 @@ It ships with a fully built demo site for **Harbor & Pine**, a *fictional* inter
 
 ## Quick start
 
+**Requirements:** Node.js 20.9 or newer (`node -v` to check) and a free [Sanity](https://www.sanity.io) account.
+
 **Tip:** click **[Use this template](https://github.com/Slancers/sanity-seo-starter/generate)** to get your own copy on GitHub (you'll need one to deploy), then clone *that* repo instead of the URL below.
 
 ### With Claude Code (easiest)
@@ -41,6 +43,9 @@ claude
 Then type **`/start`**. Claude checks what's already done, helps you connect a free Sanity account,
 rebrands the site with your business details, and walks you through putting it online. It asks before
 deleting anything or deploying. The one step you do yourself is `npx sanity login`, which opens your browser.
+
+Under the hood, `/start` runs `npm install` and `npm run setup`, which creates a Sanity project and an API token
+in **your** Sanity account (see [What `npm run setup` does](#what-npm-run-setup-does)).
 
 Using Cursor, Codex or another agent? Ask it to *"follow the 'First conversation with a new user' steps in CLAUDE.md"*.
 
@@ -82,7 +87,14 @@ npm run setup -- --yes --project-name "My Site" --site-url https://example.com
 npm run setup -- --yes --project-id abc123 --no-seed
 ```
 
-The site also runs **before** setup: the blog and case-study lists are simply empty.
+The site also runs **before** setup: the blog and case-study lists are simply empty. If the Sanity project ID or dataset
+is wrong or unreachable, the build still succeeds with empty lists and logs a `[sanity] Query failed` warning, so check that first.
+
+### Contact form spam protection
+
+`/api/contact` validates every field (type, length, email format), drops submissions that fill in a hidden honeypot field,
+and allows 5 submissions per visitor IP every 10 minutes. The rate limit lives in memory, so it is per server instance;
+for a busy site, add Vercel's firewall, [Upstash Ratelimit](https://upstash.com/docs/redis/sdks/ratelimit-ts/overview) or Cloudflare Turnstile.
 
 ### Manual setup (alternative)
 

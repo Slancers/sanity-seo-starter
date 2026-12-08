@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import AboutContent from "@/components/AboutContent";
 import Footer from "@/components/Footer";
-import { buildMetadata, organizationSchema } from "@/lib/seo";
+import { buildMetadata, organizationSchema, serializeJsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 
 export const metadata = buildMetadata({
@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema) }} />
       <AboutContent />
       <Footer />
     </>
